@@ -144,7 +144,7 @@ if ('IntersectionObserver' in window) {
 }
 
 
-//================== JS VÍDEOS (DigitalZyra y RutinaPro) ==================
+//================== JS VÍDEOS (Growth Partner, DigitalZyra y RutinaPro) ==================
 // Los vídeos con la clase "video-auto" no se descargan hasta llegar a pantalla
 // (preload="none"). Se reproducen en silencio al verse y se pausan al salir.
 // Los botones usan data-video="id-del-video" y data-accion="play" o "sonido".
@@ -195,6 +195,33 @@ document.querySelectorAll('video.video-auto').forEach((video) => {
         }, { threshold: 0.4 }).observe(video);
     }
 });
+
+
+//================== JS EMBUDO (Growth Partner) ==================
+// Calcula cada paso a partir de los controles. Son cifras de ejemplo:
+// los valores iniciales se cambian en el HTML (value="...").
+
+const embudo = document.getElementById('embudo');
+
+if (embudo) {
+    const valor = (id) => Number(document.getElementById(id).value);
+    const escribir = (id, texto) => { document.getElementById(id).textContent = texto; };
+
+    const calcularEmbudo = () => {
+        const formato = new Intl.NumberFormat(document.documentElement.lang === 'en' ? 'en-GB' : 'es-ES');
+        const visitas = valor('emb-visitas');
+        const contactos = Math.round(visitas * valor('emb-captar') / 100);
+        const clientes = Math.round(contactos * valor('emb-convertir') / 100);
+        const repiten = Math.round(clientes * valor('emb-retener') / 100);
+
+        [visitas, contactos, clientes, repiten].forEach((n, i) => escribir('emb-r' + (i + 1), formato.format(n)));
+        ['emb-captar', 'emb-convertir', 'emb-retener'].forEach((id, i) => escribir('emb-p' + (i + 2), valor(id) + ' %'));
+    };
+
+    embudo.addEventListener('input', calcularEmbudo);
+    botonIdioma.addEventListener('click', calcularEmbudo);
+    calcularEmbudo();
+}
 
 
 //================== JS COPIAR EMAIL ==================
