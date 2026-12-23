@@ -103,30 +103,9 @@ botonIdioma.addEventListener('click', () => {
 aplicarIdioma(document.documentElement.lang === 'en' ? 'en' : 'es');
 
 
-//================== JS ANIMACIONES ==================
-// Las secciones aparecen suavemente al entrar en pantalla.
-
-const elementosReveal = document.querySelectorAll('.reveal');
-
-if ('IntersectionObserver' in window) {
-    const observadorReveal = new IntersectionObserver((entradas) => {
-        entradas.forEach((entrada) => {
-            if (entrada.isIntersecting) {
-                entrada.target.classList.add('is-visible');
-                observadorReveal.unobserve(entrada.target);
-            }
-        });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    elementosReveal.forEach((el) => observadorReveal.observe(el));
-} else {
-    elementosReveal.forEach((el) => el.classList.add('is-visible'));
-}
-
-
 //================== JS ENLACE ACTIVO EN EL MENÚ ==================
 
-const secciones = ['about', 'project', 'experience', 'education', 'contact']
+const secciones = ['project', 'about', 'camino', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
